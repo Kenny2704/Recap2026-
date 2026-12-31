@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recap 2026 ของน้อง ๆ</title>
+<meta name="claude:search" content="เกมถามตอบแบบพี่คุยกับน้อง Recap 2026 ภาษาไทย ตอบ 6 ข้อแล้วได้รางวัลประจำปีกับคำอวยพรปีใหม่ มีพลุ ฉากหลังคืนปีใหม่ มีโคม ดาว และเมือง">
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mitr:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#0c1650;--deep:#1d2f8f;--gold:#ffd166;--pink:#ff7ab6;--mint:#6ef3d6;--ink:#f4f6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--sky)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--sky),var(--deep));color:var(--ink);font:300 17px/1.7 Mitr,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:30rem;margin:auto;padding:2.5rem 1.25rem}
+h1,h2{font-family:Chonburi,serif;font-weight:400;line-height:1.4;margin:.4em 0}
+h1{font-size:3.4rem;color:var(--gold);text-shadow:0 0 24px #ffd16688}
+h2{font-size:1.6rem}
+button,input{font:500 1rem Mitr,sans-serif;width:100%;border-radius:99px;padding:.85rem 1.2rem;margin:.4rem 0;border:2px solid #ffffff44}
+input{background:#ffffff14;color:var(--ink);text-align:center}
+button{background:#ffffff12;color:var(--ink);cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--mint)}
+.go{background:var(--gold);color:var(--sky);border-color:var(--gold)}
+.bar{height:8px;background:#ffffff22;border-radius:9px}.bar i{display:block;height:100%;border-radius:9px;background:var(--pink);transition:width .4s}
+.card{border:3px solid var(--gold);border-radius:12rem 12rem 24px 24px;padding:3.5rem 1.4rem 1.5rem;background:#08103ccc;box-shadow:0 0 40px #ffd16655}
+.big{font-size:4rem;margin:0}
+.lights{display:flex;justify-content:space-between;margin:-1.5rem -.5rem 1rem;border-top:2px solid #ffffff55}
+.lights i{width:12px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px 3px currentColor;color:#ffd166aa;animation:tw 1.6s infinite alternate}
+.lights i:nth-child(odd){margin-top:12px;background:var(--pink);color:#ff7ab6aa;animation-delay:.8s}
+.lights i:nth-child(3n){background:var(--mint);color:#6ef3d6aa}
+@keyframes tw{to{opacity:.35}}
+.time{display:flex;gap:.5rem;justify-content:center;margin:1rem 0}
+.time div{flex:1;border:1px solid #ffd16688;border-radius:14px;background:#08103c99;font:400 1.8rem Chonburi,serif;color:var(--gold);padding:.3rem}
+.time small{display:block;font:300 .8rem Mitr,sans-serif;color:var(--ink)}
+.city{display:block;width:100%;height:90px;margin:.5rem 0;fill:#060b2c}
+@media(prefers-reduced-motion:reduce){.lights i{animation:none}}
+main{z-index:1}h2,main>p{text-shadow:0 2px 8px #000}main button:not(.go){background:#0b1650dd;border-color:#ffd16677}
+#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg .s{animation:tw 1.8s infinite alternate}
+.seal{width:84px;height:84px;margin:0 auto 1rem;background:var(--gold);clip-path:polygon(50% 0,62% 35%,100% 38%,70% 61%,80% 98%,50% 77%,20% 98%,30% 61%,0 38%,38% 35%)}
+@media(prefers-reduced-motion:reduce){#bg .s{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main id="m"></main>
+<script>
+const Q=[
+["ไหนเล่าซิ ปีนี้ชีวิตแกรสไหน",["ดีเกินคาด ยิ้มได้บ่อย","วุ่นมาก มีเรื่องให้ลุ้นตลอด","ได้ลองอะไรใหม่เยอะอยู่","หนักอยู่ แต่รอดมาได้"]],
+["วัน ๆ หายไปไหน บอกพี่มา",["เรียนกับงาน ไม่ได้โม้","เกม คลิป เพลง วนไป","ติดเพื่อน ติดบ้าน","นอนสิพี่ ถามได้"]],
+["เวลาเหนื่อยอะ แกทำไง",["หาคนบ่นให้ฟัง","เปิดเพลง ขออยู่เงียบ ๆ","กินก่อน ค่อยว่ากัน","ออกไปขยับตัว"]],
+["ปีนี้ภูมิใจอะไรในตัวเองสุด",["โตขึ้นนะ รู้ตัวเลย","ทำเรื่องที่ตั้งใจไว้ได้","มีคนดี ๆ อยู่ข้าง ๆ","ยังไม่ยอมแพ้ก็เก่งแล้ว"]],
+["อะไรที่ควรทิ้งไว้ปีเก่า สารภาพมา",["ผัดวันประกันพรุ่ง","คิดมากเกินเบอร์","ไม่กล้าสักที","ไถจอยันตีสาม"]],
+["ปีหน้าอยากได้อะไร พี่ช่วยลุ้น",["ความสุขแบบจุก ๆ","ความสำเร็จ","ดวงดี ๆ","คนดี ๆ เพื่อนดี ๆ"]]];
+const A=[
+["","ตัวตึงแห่งปี","ปีนี้แกโคตรมีออร่าเลยรู้ปะ ปีหน้าลุยของใหม่ไปเลย เดี๋ยวพี่นั่งเชียร์แถวหน้า"],
+["","นักสู้ประจำบ้าน","พี่รู้ว่าไม่ง่าย แต่แกก็ผ่านมาได้ ปีหน้าขอให้ได้ผลสมกับที่เหนื่อย แล้วก็พักบ้าง อย่าดื้อ"],
+["","ขวัญใจพี่ ๆ น้อง ๆ","มีแกอยู่แล้วกลุ่มอบอุ่นขึ้นเยอะ ดูแลคนอื่นแล้วอย่าลืมดูแลตัวเองด้วยล่ะ"],
+["","สายชิลใจนิ่ง","ค่อย ๆ ไปก็ได้ ไม่ต้องรีบแข่งกับใคร ปีหน้าขอให้นอนอิ่ม ใจเบา มีเรื่องดี ๆ วิ่งมาหา"]];
+const m=document.getElementById('m');let i=0,s=[0,0,0,0],name='';
+function show(h){m.innerHTML=h;scrollTo(0,0)}
+function home(){i=0;s=[0,0,0,0];show(`<div class="lights" aria-hidden="true">${'<i></i>'.repeat(11)}</div><h1>Recap<br>2026</h1><h2>ลาปีเก่า ต้อนรับ 2027</h2><div class="time" id="t"></div><svg class="city" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V55H25V35H50V65H70V20H95V50H120V40L135 15L150 40V60H175V30H205V55H225V10H250V45H275V30H300V90Z"/><path style="fill:#ffd166" d="M32 45h5v6h-5zM78 32h5v6h-5zM82 55h5v6h-5zM185 40h5v6h-5zM233 22h5v6h-5zM283 42h5v6h-5z"/></svg><p>มานี่ ๆ มานั่งคุยกันก่อนข้ามปี ตอบพี่ 6 ข้อ เดี๋ยวมีรางวัลให้</p><input id="n" maxlength="20" placeholder="พิมพ์ชื่อเล่นมาเลย" aria-label="ชื่อเล่น"><button class="go" id="b">มา เริ่มกัน</button>`);
+b.onclick=()=>{name=n.value.trim();ask();boom(2)};tick()}
+function tick(){const e=document.getElementById('t');if(!e)return;const d=new Date(2027,0,1)-new Date();if(d<=0){e.innerHTML='<div>สวัสดีปีใหม่นะตัวแสบ</div>';return}
+e.innerHTML=[[d/36e5,'ชั่วโมง'],[d/6e4%60,'นาที'],[d/1e3%60,'วินาที']].map(([v,u])=>`<div>${Math.floor(v)}<small>${u}</small></div>`).join('')}
+setInterval(tick,1000);
+function ask(){const[q,o]=Q[i];show(`<div class="bar"><i style="width:${i/6*100}%"></i></div><p>ข้อ ${i+1} จาก 6</p><h2>${q}</h2>`+o.map(t=>`<button>${t}</button>`).join(''));
+m.querySelectorAll('button').forEach((e,k)=>e.onclick=()=>{s[k]++;boom(1);++i<6?ask():result()})}
+function result(){const r=A[s.indexOf(Math.max(...s))];show(`<div class="card"><div class="seal"></div><p id="who"></p><h2>${r[1]}</h2><p>${r[2]}</p></div><button class="go" id="l">พี่มีอะไรจะบอก กดดิ</button>`);
+who.textContent=(name?name:'ตัวแสบของพี่')+' เอาตำแหน่งนี้ไปเลย';boom(6);l.onclick=letter}
+function letter(){show(`<div class="card"><div class="seal"></div><h2>สวัสดีปีใหม่ 2027</h2><p>ฟังนะพวกแก ทุกคนในนี้คือน้องพี่หมด ปีนี้เก่งกันมากแล้ว</p><p>ปีหน้าขอให้แข็งแรง เรียนรอด ที่บ้านอบอุ่น มีเพื่อนที่เป็นตัวเองด้วยได้ แล้วก็ใจดีกับตัวเองเยอะ ๆ</p><p>ไม่ไหวก็บอก ไม่ต้องทำเก่ง ทักพี่หรือคนที่ไว้ใจได้เลย</p><p>รักน้อง ๆ ทุกคน<br>จากสุดหล่อเคน พี่ใหญ่ของกลุ่ม</p></div><button class="go" id="f">จุดพลุอีกชุด</button><button id="h">เล่นใหม่อีกรอบ</button>`);boom(8);f.onclick=()=>boom(10);h.onclick=home}
+const c=document.getElementById('c'),x=c.getContext('2d');let p=[],run=0;
+function boom(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;c.width=innerWidth;c.height=innerHeight;
+for(let j=0;j<n;j++){const X=Math.random()*c.width,Y=Math.random()*c.height*.6,col=['#ffd166','#ff7ab6','#6ef3d6','#fff'][j%4];for(let k=0;k<50;k++){const a=k/50*6.283,v=1+Math.random()*4;p.push({x:X,y:Y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:60+Math.random()*30,col})}}
+if(!run){run=1;draw()}}
+function draw(){x.clearRect(0,0,c.width,c.height);p=p.filter(d=>d.l-->0);for(const d of p){d.x+=d.u;d.y+=d.v;d.u*=.97;d.v=d.v*.97+.05;x.globalAlpha=Math.min(1,d.l/40);x.fillStyle=d.col;x.beginPath();x.arc(d.x,d.y,2.5,0,7);x.fill()}
+p.length?requestAnimationFrame(draw):run=0}
+let g='';const R=n=>Math.random()*n,C=['#ffd166','#ff7ab6','#6ef3d6','#fff'];
+for(let k=0;k<110;k++)g+=`<circle class="s" cx="${R(400)}" cy="${R(600)}" r="${.5+R(1.6)}" fill="${C[k%4]}" style="animation-delay:-${R(3)}s"/>`;
+for(let k=0;k<22;k++)g+=`<circle cx="${R(400)}" cy="${R(800)}" r="${8+R(28)}" fill="${C[k%3]}" opacity=".1"/>`;
+g+='<circle cx="335" cy="90" r="34" fill="#fff3c4"/><circle cx="322" cy="80" r="30" fill="#15236a"/>';
+[[30,90],[75,50],[370,190],[22,260]].forEach(([X,Y],k)=>g+=`<path d="M${X} 0V${Y}" stroke="#ffd16688"/><ellipse cx="${X}" cy="${Y+18}" rx="14" ry="19" fill="${C[k%3]}"/><path d="M${X} ${Y+37}v18" stroke="${C[k%3]}" stroke-width="3"/>`);
+g+='<path d="M0 700L90 590L170 690L270 570L400 700V800H0Z" fill="#14226e"/>';
+for(let X=0;X<400;X+=34){const T=660+R(80);g+=`<rect x="${X}" y="${T}" width="31" height="${800-T}" fill="#060b2c"/>`;for(let Y=T+8;Y<795;Y+=15)for(let d=5;d<26;d+=10)if(R(1)>.55)g+=`<rect x="${X+d}" y="${Y}" width="4" height="6" fill="#ffd166"/>`}
+document.body.insertAdjacentHTML('afterbegin',`<svg id="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`);
+home();boom(4);setInterval(()=>{if(!document.hidden&&!p.length)boom(2)},3000);
+</script>
+</body>
+</html>
